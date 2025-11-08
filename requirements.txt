@@ -1,0 +1,5 @@
+numpy
+pandas
+matplotlib
+*/python -m src.main//
+
