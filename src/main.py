@@ -26,8 +26,10 @@ def main():
 
     # 3) Apply migration policy
     print("Applying migration policy...")
-    df_after = apply_migration(df, threshold=0.5, migrate_fraction=0.)
+    # IMPORTANT: set migrate_fraction > 0 to actually move load
+    df_after = apply_migration(df, threshold=0.65, migrate_fraction=0.25, max_iters=10)
     df_after.to_csv("data/workloads_after_migration.csv", index=False)
+    print("Saved data/workloads_after_migration.csv")
 
     # 4) Energy after migration
     power_after = calculate_power_df(df_after)
